@@ -6,6 +6,14 @@ cd "$(dirname "$0")/.."
 
 PY=python3
 if [ -x .venv/bin/python ]; then PY=.venv/bin/python; fi
+
+# 依赖自举：当前解释器缺 fastapi/playwright/pytest 时自动建 venv 安装
+if ! "$PY" -c "import fastapi, playwright, pytest" >/dev/null 2>&1; then
+  echo "== 0/3 首次运行：创建 .venv 并安装依赖 =="
+  [ -x .venv/bin/python ] || "$PY" -m venv .venv
+  .venv/bin/pip install -q -r requirements.txt
+  PY=.venv/bin/python
+fi
 export PLAYWRIGHT_BROWSERS_PATH="${PLAYWRIGHT_BROWSERS_PATH:-/root/.cache/ms-playwright}"
 PORT="${PORT:-8078}"
 
