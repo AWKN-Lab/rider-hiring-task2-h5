@@ -1,0 +1,116 @@
+/* 骑手报名 H5 —— 移动优先，rem 布局（根字号可缩放，150% 不溢出） */
+:root {
+  --brand: #ff6a2b;
+  --brand-dark: #e4571a;
+  --ink: #222;
+  --muted: #777;
+  --line: #eee;
+  --bg: #f6f6f8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg); color: var(--ink);
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+.hidden { display: none !important; }
+
+/* ── AI 身份标识（每屏可见）────────────────────────────────────── */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: #fff; border-bottom: 1px solid var(--line);
+  padding: 0.625rem 1rem;
+}
+.ai-badge { display: inline-flex; align-items: center; gap: 0.375rem;
+  font-weight: 600; font-size: 0.9375rem; color: var(--brand-dark); }
+.ai-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%;
+  background: var(--brand); display: inline-block; flex: none; }
+.topbar-sub { font-size: 0.6875rem; color: var(--muted); margin-top: 0.125rem; }
+.foot-ai {
+  position: sticky; bottom: 0; z-index: 10;
+  background: #fff; border-top: 1px solid var(--line);
+  padding: 0.5rem 1rem; font-size: 0.6875rem; color: var(--muted);
+  display: flex; align-items: center; gap: 0.375rem; justify-content: center;
+}
+
+/* ── 断网横幅 ───────────────────────────────────────────────────── */
+.offline-banner {
+  background: #fff3e0; color: #a35400; border-bottom: 1px solid #ffd699;
+  padding: 0.5rem 1rem; font-size: 0.8125rem; text-align: center;
+}
+
+/* ── 布局 ───────────────────────────────────────────────────────── */
+main#app { flex: 1; padding: 1rem; max-width: 30rem; width: 100%; margin: 0 auto; }
+.card { background: #fff; border-radius: 0.75rem; padding: 1.25rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.card.center { text-align: center; }
+h1 { font-size: 1.375rem; margin: 0.5rem 0; }
+h2 { font-size: 1.125rem; margin-bottom: 0.75rem; }
+.muted { color: var(--muted); font-size: 0.875rem; }
+.foot-note { font-size: 0.75rem; color: var(--muted); margin-top: 0.75rem; }
+.channel-tag { display: inline-block; font-size: 0.75rem; color: var(--brand-dark);
+  background: #fff1ea; border-radius: 999px; padding: 0.25rem 0.75rem; }
+
+/* ── 按钮 / 表单 ────────────────────────────────────────────────── */
+.btn { display: block; width: 100%; border: 1px solid var(--line); background: #fff;
+  border-radius: 0.5rem; padding: 0.75rem 1rem; font-size: 1rem; cursor: pointer;
+  margin-top: 0.75rem; color: var(--ink); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn.primary:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: transparent; }
+.btn.danger { color: #c62828; border-color: #ef9a9a; }
+.input-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.input-row input { flex: 1; min-width: 0; border: 1px solid #ddd; border-radius: 0.5rem;
+  padding: 0.75rem; font-size: 1rem; }
+.input-row .btn { width: auto; margin-top: 0; }
+
+/* ── 同意页 ─────────────────────────────────────────────────────── */
+.consent-body { font-size: 0.875rem; color: #444; background: #fafafa;
+  border-radius: 0.5rem; padding: 0.75rem; max-height: 16rem; overflow-y: auto; }
+.consent-body p { margin-bottom: 0.5rem; }
+.consent-check { display: flex; gap: 0.5rem; align-items: flex-start;
+  font-size: 0.875rem; margin: 0.75rem 0; }
+.consent-check input { width: 1.125rem; height: 1.125rem; flex: none; margin-top: 0.125rem; }
+
+/* ── 对话式采集 ─────────────────────────────────────────────────── */
+.progress-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+.progress-track { flex: 1; height: 0.375rem; background: var(--line); border-radius: 999px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: var(--brand); transition: width .3s; }
+.progress-text { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.chat { display: flex; flex-direction: column; gap: 0.5rem; min-height: 8rem;
+  max-height: 18rem; overflow-y: auto; padding: 0.25rem 0; }
+.bubble { max-width: 85%; padding: 0.625rem 0.875rem; border-radius: 1rem;
+  font-size: 0.9375rem; line-height: 1.5; word-break: break-word; }
+.bubble.ai { background: #f1f3f5; align-self: flex-start; border-bottom-left-radius: 0.25rem; }
+.bubble.me { background: var(--brand); color: #fff; align-self: flex-end;
+  border-bottom-right-radius: 0.25rem; }
+.quick-replies { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.chip { border: 1px solid var(--brand); color: var(--brand-dark); background: #fff;
+  border-radius: 999px; padding: 0.375rem 0.875rem; font-size: 0.875rem; cursor: pointer; }
+
+/* ── 政策问答 ───────────────────────────────────────────────────── */
+.policy-answer { background: #fafafa; border-radius: 0.5rem; padding: 0.75rem;
+  margin-top: 0.75rem; font-size: 0.9375rem; }
+.policy-source { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; }
+
+/* ── 站点 / 时段 ────────────────────────────────────────────────── */
+.station-list, .slot-list { list-style: none; }
+.station-list li, .slot-list li { border: 1px solid var(--line); border-radius: 0.5rem;
+  padding: 0.875rem 1rem; margin-bottom: 0.5rem; display: flex;
+  justify-content: space-between; align-items: center; gap: 0.5rem; }
+.station-meta { font-size: 0.75rem; color: var(--muted); }
+.pick { border: none; background: var(--brand); color: #fff; border-radius: 999px;
+  padding: 0.375rem 1rem; font-size: 0.875rem; cursor: pointer; white-space: nowrap; }
+
+/* ── 结果页 / 自助 ──────────────────────────────────────────────── */
+.result-icon { width: 3rem; height: 3rem; line-height: 3rem; border-radius: 50%;
+  background: #e8f5e9; color: #2e7d32; font-size: 1.5rem; margin: 0 auto 0.75rem; }
+.result-box { text-align: left; background: #fafafa; border-radius: 0.5rem;
+  padding: 0.875rem; font-size: 0.9375rem; margin: 0.75rem 0; }
+.result-box p { margin-bottom: 0.375rem; }
+.privacy-view { background: #fafafa; border-radius: 0.5rem; padding: 0.75rem;
+  font-size: 0.875rem; }
+.privacy-view p { margin-bottom: 0.25rem; }
+.privacy-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.75rem; }
+.privacy-actions .btn { margin-top: 0; }

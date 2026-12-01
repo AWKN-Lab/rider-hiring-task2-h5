@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>骑手报名 · AI 智能招聘助理</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<!-- AI 身份标识：固定头部，每一屏都可见（AC3） -->
+<header class="topbar" id="topbar">
+  <div class="ai-badge" id="ai-badge" role="banner" aria-label="AI 身份标识">
+    <span class="ai-dot" aria-hidden="true"></span>
+    <span class="ai-badge-text">AI 智能招聘助理</span>
+  </div>
+  <div class="topbar-sub">人工智能服务 · 内容由 AI 生成，请注意甄别</div>
+</header>
+
+<!-- 断网横幅（AC6） -->
+<div class="offline-banner hidden" id="offline-banner" role="alert">
+  网络中断，进度已保存在本机，恢复后自动续传…
+</div>
+
+<main id="app">
+  <!-- ① 渠道入口 -->
+  <section class="screen" id="screen-entry">
+    <div class="card">
+      <div class="channel-tag" id="channel-tag">渠道来源：直接访问</div>
+      <h1>骑手报名</h1>
+      <p class="muted">回答几个问题（共 7 项），AI 助理帮你完成报名并预约站点面试。全程约 2 分钟。</p>
+      <button class="btn primary" id="btn-start">开始报名</button>
+      <p class="foot-note">继续即表示你已了解<a href="#" id="link-consent-preview">《个人信息处理授权书》</a></p>
+    </div>
+  </section>
+
+  <!-- ② 同意页 -->
+  <section class="screen hidden" id="screen-consent">
+    <div class="card">
+      <h2>个人信息处理授权书</h2>
+      <div class="consent-body" id="consent-body">
+        <p>1. 我们只收集完成报名所必需的信息：称呼、出生年月、意向区域、岗位意向、车辆情况、到岗时间、配送经验，共 7 项。</p>
+        <p>2. 手机号等敏感信息在进入 AI 模型前会被替换为占位符，不在对话中出现。</p>
+        <p>3. 你可以随时在「我的信息」中查看、更正、删除你的信息，或撤回本授权；撤回后我们会删除服务端会话并清空本机缓存。</p>
+        <p>4. 信息仅用于骑手招聘与面试安排，保留期自收集之日起不超过 6 个月。</p>
+        <p class="muted" id="consent-version-line">文书版本：consent-pi-2026-v1</p>
+      </div>
+      <label class="consent-check">
+        <input type="checkbox" id="chk-consent">
+        <span>我已阅读并同意上述《个人信息处理授权书》</span>
+      </label>
+      <button class="btn primary" id="btn-agree" disabled>同意并继续</button>
+      <button class="btn ghost" id="btn-decline">不同意，退出</button>
+    </div>
+  </section>
+
+  <!-- ②b 拒绝同意出口 -->
+  <section class="screen hidden" id="screen-declined">
+    <div class="card center">
+      <h2>已退出报名</h2>
+      <p class="muted">你未同意授权，我们不会收集任何个人信息。之后想报名，随时可以回来。</p>
+      <button class="btn ghost" id="btn-reenter">重新进入</button>
+    </div>
+  </section>
+
+  <!-- ③ 7 项报名（对话式） -->
+  <section class="screen hidden" id="screen-collect">
+    <div class="card">
+      <div class="progress-row">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-text" id="progress-text">0 / 7</span>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="quick-replies" id="quick-replies"></div>
+      <form class="input-row" id="input-form">
+        <input type="text" id="text-input" autocomplete="off" placeholder="请输入…">
+        <button class="btn primary" type="submit" id="btn-send">发送</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ④ 政策问答 -->
+  <section class="screen hidden" id="screen-policy">
+    <div class="card">
+      <h2>报名前想了解点什么？</h2>
+      <p class="muted">AI 助理只回答政策库里有出处的问题，查不到会转人工，不会编造。</p>
+      <div class="quick-replies" id="policy-chips"></div>
+      <form class="input-row" id="policy-form">
+        <input type="text" id="policy-input" placeholder="例如：报酬怎么结算？">
+        <button class="btn primary" type="submit">提问</button>
+      </form>
+      <div class="policy-answer hidden" id="policy-answer"></div>
+      <button class="btn primary" id="btn-policy-done">继续，去选站点</button>
+    </div>
+  </section>
+
+  <!-- ⑤ 选站点 -->
+  <section class="screen hidden" id="screen-station">
+    <div class="card">
+      <h2>选择面试站点</h2>
+      <ul class="station-list" id="station-list"></ul>
+    </div>
+  </section>
+
+  <!-- ⑥ 预约时段 -->
+  <section class="screen hidden" id="screen-slot">
+    <div class="card">
+      <h2 id="slot-title">选择面试时间</h2>
+      <ul class="slot-list" id="slot-list"></ul>
+    </div>
+  </section>
+
+  <!-- ⑦ 结果页 -->
+  <section class="screen hidden" id="screen-result">
+    <div class="card center">
+      <div class="result-icon" aria-hidden="true">✓</div>
+      <h2>预约成功</h2>
+      <div class="result-box" id="result-box"></div>
+      <button class="btn ghost" id="btn-privacy-entry">我的信息（查看 / 更正 / 删除 / 撤回授权）</button>
+    </div>
+  </section>
+
+  <!-- 个人信息自助 -->
+  <section class="screen hidden" id="screen-privacy">
+    <div class="card">
+      <h2>我的信息</h2>
+      <div class="privacy-view" id="privacy-view"></div>
+      <div class="privacy-actions">
+        <button class="btn" id="btn-pv-refresh">刷新查看</button>
+        <button class="btn" id="btn-pv-correct">更正一项</button>
+        <button class="btn danger" id="btn-pv-delete">删除我的信息</button>
+        <button class="btn danger" id="btn-pv-withdraw">撤回授权</button>
+      </div>
+      <button class="btn ghost" id="btn-pv-back">返回</button>
+    </div>
+  </section>
+</main>
+
+<!-- AI 身份标识：固定页脚，每一屏都可见（AC3 双保险） -->
+<footer class="foot-ai" id="foot-ai">
+  <span class="ai-dot" aria-hidden="true"></span> 本页面由 AI 招聘助理提供服务 · 人工智能生成
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
